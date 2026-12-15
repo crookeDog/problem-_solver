@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Variabili colori
+   ========================================================================== */
+:root{
+    --red: #F72D47;       /* Allineato allo sfondo dell'illustrazione */
+    --panna: #FFF8F8;
+    --cream: #FBE3D2;
+    --blue: #111F35;
+}
+
+/* ==========================================================================
+   Reset e stili base
+   ========================================================================== */
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+}
+
+html{
+    background-color: var(--red);
+    scroll-behavior: smooth;
+    /* Barra di scorrimento laterale: cursore rosso su sfondo blu */
+    scrollbar-color: var(--red) var(--blue);
+}
+
+/* Fallback scrollbar per browser WebKit / anteprime integrate */
+::-webkit-scrollbar{
+    width: 12px;
+}
+
+::-webkit-scrollbar-track{
+    background: var(--blue);
+}
+
+::-webkit-scrollbar-thumb{
+    background-color: var(--red);
+    border-radius: 999px;
+    border: 2px solid var(--blue);
+}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', sans-serif;
+    color: var(--blue);
+    -webkit-font-smoothing: antialiased;
+}
+
+main{
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+h1, h2, h3, h4, h5, h6{
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+a{
+    text-decoration: none;
+    color: var(--blue);
+}
+
+/* ==========================================================================
+   Barra di navigazione e linea divisoria
+   ========================================================================== */
+.navbar{
+    width: 100%;
+    padding: 1.5rem 3%;
+    /* Griglia a 3 colonne per mantenere i link centrati e il login a destra */
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 2rem;
+}
+
+#list{
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+}
+
+#list a{
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
+
+#list a:hover{
+    opacity: 0.7;
+}
+
+.btn-login{
+    grid-column: 3;
+    justify-self: end;
+    border: 1.5px solid var(--blue);
+    border-radius: 999px;
+    padding: 0.7rem 1.65rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-login:hover{
+    background-color: var(--blue);
+    color: var(--panna);
+}
+
+hr{
+    border: none;
+    height: 0.25rem;
+    width: 100%;
+    margin: 0;
+    background-color: var(--blue);
+}
+
+/* ==========================================================================
+   Sezione Hero
+   ========================================================================== */
+#first{
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 5rem 4% 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+}
+
+#main{
+    flex: 1 1 50%;
+    max-width: 620px;
+}
+
+.badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: var(--cream);
+    color: var(--blue);
+    padding: 0.5rem 1.15rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 1.75rem;
+}
+
+.badge-dot{
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--red);
+    display: inline-block;
+}
+
+#main h1{
+    color: var(--panna);
+    font-size: clamp(4rem, 6.5vw, 6.25rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.6rem 0;
+}
+
+#main p{
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--blue);
+    margin: 0 0 2.5rem 0;
+    max-width: 48ch;
+}
+
+/* Bottoni Hero */
+.hero-actions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.15rem;
+}
+
+.btn-primary{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background-color: var(--blue);
+    color: var(--panna);
+    border: none;
+    border-radius: 999px;
+    padding: 1.1rem 2.25rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 12px 24px rgba(17, 31, 53, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 16px 28px rgba(17, 31, 53, 0.28);
+}
+
+.btn-secondary{
+    display: inline-flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.28);
+    color: var(--blue);
+    border-radius: 999px;
+    padding: 1.1rem 2rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover{
+    background-color: rgba(255, 255, 255, 0.42);
+}
+
+#img{
+    flex: 1 1 48%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+#img img{
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================================================
+   Responsive (tablet e mobile)
+   ========================================================================== */
+@media (max-width: 900px){
+    .navbar{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.25rem;
+        padding: 1.5rem;
+    }
+
+    main{
+        align-items: flex-start;
+    }
+
+    #first{
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 1.5rem 4rem;
+        gap: 2.5rem;
+    }
+
+    #main{
+        max-width: 100%;
+    }
+
+    #main p{
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions{
+        justify-content: center;
+    }
+
+    #img{
+        justify-content: center;
+    }
+}
